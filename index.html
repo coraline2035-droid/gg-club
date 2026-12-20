@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Компьютерный клуб ДжыДжы в Берёзе — современные ПК, комфортные залы, бронирование онлайн.">
+  <title>ДжыДжы — компьютерный клуб в Берёзе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Tektur:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- SVG icon sprite (inline, no external deps) -->
+  <svg width="0" height="0" class="hidden-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/>
+    </symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+    </symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m20 6-11 11-5-5"/>
+    </symbol>
+    <symbol id="icon-inst" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><path d="M17.5 6.5h.01"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </symbol>
+  </svg>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ДжыДжы — на главную">
+        <span class="brand-name">
+          <span class="brand-title">ДжыДжы</span>
+          <span class="brand-sub">computer club</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Главная навигация">
+        <a class="nav-link" href="#about">О клубе</a>
+        <a class="nav-link" href="#booking">Бронирование</a>
+        <a class="nav-link" href="#pricing">Прайс-лист</a>
+        <a class="nav-link" href="#news">Новости</a>
+        <a class="nav-link" href="#contacts">Карта и контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+375339922550">
+          <svg class="ico" aria-hidden="true"><use href="#icon-phone"/></svg>
+          <span class="header-phone-text">+375 33 99 22 550</span>
+        </a>
+        <button class="btn btn-ghost btn-admin-trigger" id="adminTrigger" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#icon-user"/></svg>
+          <span id="adminTriggerText">Войти как админ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <main id="top">
+    <section class="hero" id="about">
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            Компьютерный клуб в Берёзе
+          </p>
+          <h1 class="hero-title">
+            <span class="hero-title-brand">ДЖЫДЖЫ</span>
+            <span class="hero-title-sub">Твоя территория <span class="text-accent">победы</span></span>
+          </h1>
+          <p class="hero-lead">
+            Мощные игровые ПК, комфортные залы и атмосфера настоящего киберспорта. 
+            Выбирай место на схеме, бронируй онлайн — а мы перезвоним и подтвердим бронь.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#booking">
+              <svg class="ico" aria-hidden="true"><use href="#icon-monitor"/></svg>
+              Забронировать ПК
+            </a>
+            <a class="btn btn-outline" href="#pricing">
+              Посмотреть цены
+              <svg class="ico" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-pill">
+              <svg class="ico" aria-hidden="true"><use href="#icon-map"/></svg>
+              <span>г. Берёза, ул. Владимира Ленина, 83А</span>
+            </div>
+            <a class="meta-pill meta-pill-link" href="tel:+375339922550">
+              <svg class="ico" aria-hidden="true"><use href="#icon-phone"/></svg>
+              <span>+375 33 99 22 550</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-panel">
+            <div class="hero-panel-top">
+              <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
+              <span class="panel-label">ДЖЫДЖЫ / LIVE STATUS</span>
+            </div>
+            <div class="hero-panel-body">
+              <div class="hero-stat-grid">
+                <div class="hero-stat">
+                  <span class="hero-stat-value">25</span>
+                  <span class="hero-stat-label">игровых мест</span>
+                </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-value">6</span>
+                  <span class="hero-stat-label">залов и зон</span>
+                </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-value hero-stat-value-live" id="heroFreeCount">—</span>
+                  <span class="hero-stat-label">свободно сейчас</span>
+                </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-value">24/7</span>
+                  <span class="hero-stat-label">режим работы</span>
+                </div>
+              </div>
+              <div class="hero-signal">
+                <div class="signal-row">
+                  <span class="signal-name">MAIN</span>
+                  <span class="signal-bar"><span class="signal-fill" style="width:72%"></span></span>
+                  <span class="signal-tag signal-tag-blue">PRO</span>
+                </div>
+                <div class="signal-row">
+                  <span class="signal-name">SQUAD</span>
+                  <span class="signal-bar"><span class="signal-fill signal-fill-purple" style="width:58%"></span></span>
+                  <span class="signal-tag signal-tag-purple">TEAM</span>
+                </div>
+                <div class="signal-row">
+                  <span class="signal-name">VIP</span>
+                  <span class="signal-bar"><span class="signal-fill signal-fill-pink" style="width:86%"></span></span>
+                  <span class="signal-tag signal-tag-pink">COMFORT</span>
+                </div>
+              </div>
+              <p class="hero-panel-note">
+                <span class="live-dot"></span>
+                Онлайн-бронирование с подтверждением по телефону
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#booking" aria-label="Прокрутить к бронированию">
+        <span class="scroll-hint-mouse"><span class="scroll-hint-wheel"></span></span>
+        <span>Схема клуба</span>
+      </a>
+    </section>
+
+    <!-- ==================== BOOKING / MAP ==================== -->
+    <section class="section section-booking" id="booking">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Интерактивная схема</p>
+            <h2 class="section-title">Выбери <span class="text-accent">своё место</span></h2>
+            <p class="section-lead">Нажми на свободный ПК на схеме, чтобы оставить заявку на бронирование. Администратор перезвонит для подтверждения.</p>
+          </div>
+          <div class="map-legend" aria-label="Легенда статусов">
+            <span class="legend-item"><span class="legend-dot legend-dot-free"></span>Свободен</span>
+            <span class="legend-item"><span class="legend-dot legend-dot-busy"></span>Занят</span>
+            <span class="legend-item"><span class="legend-dot legend-dot-off"></span>Недоступен</span>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <div class="club-map-wrap">
+            <div class="club-map" id="clubMap" aria-label="Схема залов компьютерного клуба ДжыДжы" role="region">
+              <!-- ZONE: SQUAD (left top) -->
+              <div class="zone zone-squad" data-zone="squad">
+                <div class="zone-label"><span class="zone-name">SQUAD</span><span class="zone-count">4 ПК</span></div>
+                <div class="zone-body zone-body-squad">
+                  <div class="pc-row">
+                    <button class="pc-seat" data-pc="9"></button>
+                    <button class="pc-seat" data-pc="10"></button>
+                  </div>
+                  <div class="pc-row">
+                    <button class="pc-seat" data-pc="8"></button>
+                    <button class="pc-seat" data-pc="7"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ZONE: CORRIDOR / SPACE (center top) -->
+              <div class="zone-space zone-space-top" aria-hidden="true"></div>
+
+              <!-- ZONE: DEMO (left bottom) -->
+              <div class="zone zone-demo" data-zone="demo">
+                <div class="zone-label"><span class="zone-name">DEMO</span><span class="zone-count">6 ПК</span></div>
+                <div class="zone-body zone-body-demo">
+                  <div class="demo-top-pair">
+                    <button class="pc-seat" data-pc="5"></button>
+                    <button class="pc-seat" data-pc="6"></button>
+                  </div>
+                  <div class="demo-main">
+                    <div class="demo-left-col">
+                      <button class="pc-seat" data-pc="4"></button>
+                      <button class="pc-seat" data-pc="3"></button>
+                      <button class="pc-seat" data-pc="2"></button>
+                      <button class="pc-seat" data-pc="1"></button>
+                    </div>
+                    <div class="demo-right-col">
+                      <div class="demo-spacer" aria-hidden="true"></div>
+                      <div class="reception-block">
+                        <span class="reception-icon" aria-hidden="true">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+                        </span>
+                        <span class="reception-label">РЕСЕПШЕН</span>
+                      </div>
+                      <div class="demo-entrance-gap"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ZONE: RIGHT (PS + two VIP rooms + MAIN) -->
+              <div class="zone-vip-stack">
+                <div class="zone zone-ps" data-zone="ps">
+                  <div class="zone-label"><span class="zone-name">PS</span><span class="zone-count">1 место</span></div>
+                  <div class="zone-body zone-body-ps">
+                    <button class="pc-seat pc-seat-console" data-pc="25"></button>
+                  </div>
+                </div>
+                <div class="zone zone-vip" data-zone="vip1">
+                  <div class="zone-label"><span class="zone-name">VIP</span><span class="zone-count">2 места</span></div>
+                  <div class="zone-body zone-body-vip">
+                    <button class="pc-seat" data-pc="22"></button>
+                    <button class="pc-seat" data-pc="21"></button>
+                  </div>
+                </div>
+                <div class="zone zone-vip" data-zone="vip2">
+                  <div class="zone-label"><span class="zone-name">VIP</span><span class="zone-count">2 места</span></div>
+                  <div class="zone-body zone-body-vip">
+                    <button class="pc-seat" data-pc="24"></button>
+                    <button class="pc-seat" data-pc="23"></button>
+                  </div>
+                </div>
+                <div class="zone zone-main" data-zone="main">
+                  <div class="zone-label"><span class="zone-name">MAIN</span><span class="zone-count">10 мест</span></div>
+                  <div class="zone-body zone-body-main">
+                    <div class="main-col">
+                      <button class="pc-seat" data-pc="15"></button>
+                      <button class="pc-seat" data-pc="14"></button>
+                      <button class="pc-seat" data-pc="13"></button>
+                      <button class="pc-seat" data-pc="12"></button>
+                      <button class="pc-seat" data-pc="11"></button>
+                    </div>
+                    <div class="main-col">
+                      <button class="pc-seat" data-pc="20"></button>
+                      <button class="pc-seat" data-pc="19"></button>
+                      <button class="pc-seat" data-pc="18"></button>
+                      <button class="pc-seat" data-pc="17"></button>
+                      <button class="pc-seat" data-pc="16"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ENTRANCE MARKER -->
+              <div class="entrance-marker" aria-label="Вход">
+                <div class="entrance-label">ВХОД</div>
+                <div class="entrance-arrow" aria-hidden="true">
+                  <svg width="54" height="54" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3v14" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M7 13l5 5 5-5" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <p class="map-note-mobile">Совет: на телефоне схему можно прокручивать в сторону.</p>
+          </div>
+
+          <aside class="booking-side">
+            <div class="info-card info-card-accent">
+              <div class="info-card-icon">
+                <svg class="ico" aria-hidden="true"><use href="#icon-monitor"/></svg>
+              </div>
+              <div>
+                <h3 class="info-card-title">Как забронировать</h3>
+                <ol class="steps-list">
+                  <li><span class="step-num">1</span><span>Выберите свободный ПК на схеме.</span></li>
+                  <li><span class="step-num">2</span><span>Укажите дату, время и ваш номер телефона.</span></li>
+                  <li><span class="step-num">3</span><span>Администратор перезвонит для подтверждения.</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-icon info-card-icon-dim">
+                <svg class="ico" aria-hidden="true"><use href="#icon-phone"/></svg>
+              </div>
+              <div>
+                <h3 class="info-card-title">Или позвоните нам</h3>
+                <p class="info-card-text">Быстрое бронирование по телефону — ответим и подберём место.</p>
+                <a class="phone-big" href="tel:+375339922550">+375 33 99 22 550</a>
+                <p class="info-card-muted">Ежедневно, г. Берёза</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-icon info-card-icon-dim">
+                <svg class="ico" aria-hidden="true"><use href="#icon-clock"/></svg>
+              </div>
+              <div>
+                <h3 class="info-card-title">Статус мест в реальном времени</h3>
+                <p class="info-card-text">Схема обновляется администратором: свободные, занятые и недоступные места отмечены цветом.</p>
+                <div class="live-stats" id="liveStats">
+                  <span class="live-stat"><span class="live-stat-num" id="statFree">0</span> свободно</span>
+                  <span class="live-stat"><span class="live-stat-num busy" id="statBusy">0</span> занято</span>
+                  <span class="live-stat"><span class="live-stat-num off" id="statOff">0</span> недоступно</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+        <!-- ==================== PRICING ==================== -->
+    <section class="section section-pricing" id="pricing">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Прайс-лист</p>
+            <h2 class="section-title">Тарифы для <span class="text-accent">каждого</span></h2>
+            <p class="section-lead">От стартового DEMO до приватного VIP. Выбирай зону под свой формат и настроение.</p>
+          </div>
+          <p class="pricing-note">* Цены указаны в BYN.</p>
+        </div>
+
+        <div class="pricing-tables" id="pricingTables">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NEWS ==================== -->
+    <section class="section section-news" id="news">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Новости и события</p>
+            <h2 class="section-title">Что нового в <span class="text-accent">ДжыДжы</span></h2>
+            <p class="section-lead">Акции, розыгрыши и обновления клуба — следи, чтобы не пропустить выгодные предложения.</p>
+          </div>
+        </div>
+
+        <div class="news-grid" id="newsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACTS / MAP ==================== -->
+    <section class="section section-contacts" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Карта и контакты</p>
+          <h2 class="section-title">Заходи в <span class="text-accent">гости</span></h2>
+          <p class="section-lead">Мы находимся в центре Берёзы. Позвони, забронируй место или просто приходи.</p>
+        </div>
+
+        <div class="contacts-layout">
+          <div class="contacts-card">
+            <div class="contacts-brand">
+              <div>
+                <p class="contacts-brand-name">ДжыДжы</p>
+                <p class="contacts-brand-sub">Компьютерный клуб · Берёза</p>
+              </div>
+            </div>
+
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#icon-map"/></svg></span>
+                <div>
+                  <span class="contact-label">Адрес</span>
+                  <span class="contact-value">Беларусь, Брестская область, г. Берёза, ул. Владимира Ленина, 83А</span>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#icon-phone"/></svg></span>
+                <div>
+                  <span class="contact-label">Телефон для связи и бронирования</span>
+                  <a class="contact-value contact-link" href="tel:+375339922550">+375 33 99 22 550</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#icon-inst"/></svg></span>
+                <div>
+                  <span class="contact-label">Мы в соцсетях</span>
+                  <a class="contact-value contact-link" href="https://www.instagram.com/gg_bereza/" target="_blank" rel="noopener noreferrer">@gg_bereza</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon"><svg class="ico" aria-hidden="true"><use href="#icon-clock"/></svg></span>
+                <div>
+                  <span class="contact-label">Режим работы</span>
+                  <span class="contact-value">Ежедневно, круглосуточно</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="contacts-actions">
+              <a class="btn btn-primary" href="tel:+375339922550">
+                <svg class="ico" aria-hidden="true"><use href="#icon-phone"/></svg>
+                Позвонить
+              </a>
+              <a class="btn btn-outline" href="#booking">Забронировать ПК</a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-card-head">
+              <span class="map-card-dot"></span>
+              <span>ул. Владимира Ленина, 83А, Берёза</span>
+            </div>
+            <div class="map-frame-wrap">
+              <iframe
+                class="map-frame"
+                title="Карта — компьютерный клуб ДжыДжы, Берёза, ул. Владимира Ленина 83А"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=24.9722%2C52.5284%2C24.9850%2C52.5344&amp;layer=mapnik&amp;marker=52.5314%2C24.9786"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <a class="map-open-link" href="https://www.openstreetmap.org/?mlat=52.5314&mlon=24.9786#map=17/52.5314/24.9786" target="_blank" rel="noopener noreferrer">
+              Открыть на большой карте
+              <svg class="ico" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div>
+          <p class="footer-title">ДжыДжы</p>
+          <p class="footer-sub">Компьютерный клуб · Берёза</p>
+        </div>
+      </div>
+      <div class="footer-center">
+        <p class="footer-address">ул. Владимира Ленина, 83А, г. Берёза, Брестская область</p>
+        <a class="footer-phone" href="tel:+375339922550">+375 33 99 22 550</a>
+      </div>
+      <div class="footer-right">
+        <a class="footer-social" href="https://www.instagram.com/gg_bereza/" target="_blank" rel="noopener noreferrer" aria-label="Instagram gg_bereza">
+          <svg class="ico" aria-hidden="true"><use href="#icon-inst"/></svg>
+          <span>@gg_bereza</span>
+        </a>
+        <p class="footer-copy">© <span id="footerYear"></span> ДжыДжы. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOKING MODAL ==================== -->
+  <div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal-backdrop" id="bookingBackdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow">Бронирование</p>
+          <h3 class="modal-title" id="bookingModalTitle">Забронировать ПК</h3>
+          <p class="modal-sub" id="bookingModalSub">Выберите место на схеме</p>
+        </div>
+        <button class="modal-close" id="bookingClose" type="button" aria-label="Закрыть">
+          <svg class="ico" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="bookingForm" novalidate>
+        <input type="hidden" id="bookingPcId" name="pcId">
+        <div class="form-row">
+          <label class="field">
+            <span class="field-label">Дата</span>
+            <input class="field-input" type="date" id="bookingDate" name="date" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Время начала</span>
+            <input class="field-input" type="time" id="bookingTime" name="time" required>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">Длительность</span>
+          <select class="field-input" id="bookingDuration" name="duration">
+            <option value="1">1 час</option>
+            <option value="2">2 часа</option>
+            <option value="3">3 часа</option>
+            <option value="4">4 часа</option>
+            <option value="5">5 часов</option>
+            <option value="night">Ночной пакет</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Ваше имя</span>
+          <input class="field-input" type="text" id="bookingName" name="name" placeholder="Как к вам обращаться" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Номер телефона <span class="req">*</span></span>
+          <input class="field-input" type="tel" id="bookingPhone" name="phone" placeholder="+375 (__) ___-__-__" autocomplete="tel" required>
+          <span class="field-hint">
+            <svg class="ico ico-sm" aria-hidden="true"><use href="#icon-phone"/></svg>
+            Администратор перезвонит по этому номеру для подтверждения бронирования.
+          </span>
+        </label>
+        <p class="form-error" id="bookingError" role="alert" aria-live="polite"></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="bookingCancel">Отмена</button>
+          <button type="submit" class="btn btn-primary">
+            <span>Отправить заявку</span>
+            <svg class="ico" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN MODAL ==================== -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-backdrop" id="loginBackdrop"></div>
+    <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow">Панель управления</p>
+          <h3 class="modal-title" id="loginModalTitle">Вход для администратора</h3>
+          <p class="modal-sub">Введите логин и пароль, чтобы управлять клубом.</p>
+        </div>
+        <button class="modal-close" id="loginClose" type="button" aria-label="Закрыть">
+          <svg class="ico" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="loginForm" novalidate>
+        <label class="field">
+          <span class="field-label">Логин</span>
+          <input class="field-input" type="text" id="loginUsername" name="username" autocomplete="username" placeholder="admin" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Пароль</span>
+          <input class="field-input" type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Введите пароль" required>
+        </label>
+        <p class="form-error" id="loginError" role="alert" aria-live="polite"></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="loginCancel">Отмена</button>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </div>
+      </form>
+      <p class="login-hint">Демо-доступ: <code>admin</code> / <code>gg2026</code></p>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PANEL ==================== -->
+  <div class="modal modal-admin" id="adminModal" aria-hidden="true">
+    <div class="modal-backdrop" id="adminBackdrop"></div>
+    <div class="modal-dialog modal-dialog-xl" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="modal-head modal-head-admin">
+        <div>
+          <p class="modal-eyebrow">Управление клубом</p>
+          <h3 class="modal-title" id="adminModalTitle">Панель администратора</h3>
+          <p class="modal-sub">Бронирования, статусы ПК и новости — всё в одном месте.</p>
+        </div>
+        <div class="admin-head-actions">
+          <button class="btn btn-ghost btn-sm" id="adminLogoutBtn" type="button">Выйти из админки</button>
+          <button class="modal-close" id="adminClose" type="button" aria-label="Закрыть">
+            <svg class="ico" aria-hidden="true"><use href="#icon-close"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Разделы админ-панели">
+        <button class="admin-tab is-active" role="tab" aria-selected="true" aria-controls="adminTabBookings" data-tab="bookings" id="tabBtnBookings">
+          Бронирования <span class="tab-badge" id="bookingsBadge">0</span>
+        </button>
+        <button class="admin-tab" role="tab" aria-selected="false" aria-controls="adminTabPcs" data-tab="pcs" id="tabBtnPcs">
+          Управление ПК
+        </button>
+        <button class="admin-tab" role="tab" aria-selected="false" aria-controls="adminTabNews" data-tab="news" id="tabBtnNews">
+          Новости
+        </button>
+      </div>
+
+      <div class="admin-panels">
+        <!-- TAB: BOOKINGS -->
+        <div class="admin-panel is-active" role="tabpanel" id="adminTabBookings" aria-labelledby="tabBtnBookings">
+          <div class="admin-panel-head">
+            <div>
+              <h4 class="admin-panel-title">Заявки на бронирование</h4>
+              <p class="admin-panel-sub">Подтвердите заявку — и ПК на схеме автоматически отметится как занятый.</p>
+            </div>
+            <div class="admin-panel-filters">
+              <select class="field-input field-input-sm" id="bookingFilter">
+                <option value="all">Все заявки</option>
+                <option value="pending">Ожидают</option>
+                <option value="confirmed">Подтверждённые</option>
+                <option value="cancelled">Отклонённые</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Клиент</th>
+                  <th>Телефон</th>
+                  <th>Зал / ПК</th>
+                  <th>Время</th>
+                  <th>Статус</th>
+                  <th>Действия</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="bookingsEmpty">Заявок пока нет. Они появятся здесь, когда клиент отправит бронирование с сайта.</p>
+        </div>
+
+        <!-- TAB: PCS -->
+        <div class="admin-panel" role="tabpanel" id="adminTabPcs" aria-labelledby="tabBtnPcs" hidden>
+          <div class="admin-panel-head">
+            <div>
+              <h4 class="admin-panel-title">Управление компьютерами</h4>
+              <p class="admin-panel-sub">Меняйте статус любого места в один клик. Изменения сразу видны на главной схеме.</p>
+            </div>
+            <div class="admin-panel-filters">
+              <span class="admin-pc-summary" id="adminPcSummary"></span>
+            </div>
+          </div>
+          <div class="admin-pc-groups" id="adminPcGroups">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- TAB: NEWS -->
+        <div class="admin-panel" role="tabpanel" id="adminTabNews" aria-labelledby="tabBtnNews" hidden>
+          <div class="admin-panel-head">
+            <div>
+              <h4 class="admin-panel-title">Новости и акции</h4>
+              <p class="admin-panel-sub">Публикуйте акции, розыгрыши и обновления. Они сразу появятся на сайте.</p>
+            </div>
+          </div>
+          <div class="admin-news-layout">
+            <form class="admin-news-form" id="newsForm">
+              <h5 class="admin-form-title">Новая публикация</h5>
+              <label class="field">
+                <span class="field-label">Заголовок</span>
+                <input class="field-input" type="text" id="newsTitle" placeholder="Например: Ночной турнир по CS2" required>
+              </label>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Категория</span>
+                  <select class="field-input" id="newsCategory">
+                    <option value="Акция">Акция</option>
+                    <option value="Розыгрыш">Розыгрыш</option>
+                    <option value="Обновление">Обновление</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Дата</span>
+                  <input class="field-input" type="date" id="newsDate" required>
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label">Текст новости</span>
+                <textarea class="field-input field-textarea" id="newsText" rows="4" placeholder="Коротко опишите акцию или новость..." required></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary btn-self">Опубликовать новость</button>
+            </form>
+
+            <div class="admin-news-list-wrap">
+              <h5 class="admin-form-title">Опубликованные новости</h5>
+              <div class="admin-news-list" id="adminNewsList">
+                <!-- Rendered by JS -->
+              </div>
+              <p class="empty-state small" id="adminNewsEmpty">Новостей пока нет.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST / NOTIFICATIONS ==================== -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+"""
+with open('index.html', 'a', encoding='utf-8', newline='\n') as f:
+    f.write(rest)
+print('ok')
+'@ | py -
